@@ -1,0 +1,26 @@
+name: hlint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: hlint/go.mod
+      - name: go vet
+        working-directory: hlint
+        run: go vet ./...
+      # The ceremonies/ outputs are gitignored and need SoftHSM plus several
+      # Boulder builds to regenerate, so lint the checked-in copies instead.
+      - name: Run hlint on checked-in outputs
+        working-directory: hlint
+        run: go run . ../outputs/*/*.cert.pem
