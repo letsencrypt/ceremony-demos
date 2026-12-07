@@ -31,6 +31,13 @@ func main() {
 	// Key: raw Subject
 	bySubject := make(map[string][]*certificate)
 
+	// Unsigned certificate signature algorithm: https://www.rfc-editor.org/info/rfc9925/
+	// idAlgUnsigned := encoding_asn1.ObjectIdentifier{1, 3, 6, 1, 5, 5, 7, 6, 36}
+	idAlgUnsignedEncoded, err := hex.DecodeString("300A06082B06010505070624")
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	var errors bool
 	for _, c := range certs {
 		skid := hex.EncodeToString(c.SubjectKeyId)
@@ -73,6 +80,10 @@ func main() {
 		selfSigned := bytes.Equal(c.RawIssuer, c.RawSubject)
 		if akid == "" && !selfSigned {
 			fmt.Fprintf(os.Stderr, "no AuthorityKeyId in %q\n", c.filename)
+		}
+
+		if bytes.Equal(c.RawSignatureAlgorithm, idAlgUnsignedEncoded) {
+			continue
 		}
 
 		issuers := bySKID[akid]
