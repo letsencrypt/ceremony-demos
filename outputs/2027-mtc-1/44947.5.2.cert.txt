@@ -2,7 +2,7 @@ Certificate:
     Data:
         Version: 3 (0x2)
         Serial Number:
-            01:9a:1b:5e:7b:be:d7:b4:ec:f2:a4:af:69:9c:b3:16:cf
+            01:f3:94:b3:b0:0f:b7:23:85:19:be:aa:c6:3b:d0:b5:f7
         Signature Algorithm: 1.3.6.1.5.5.7.6.36
         Issuer: 1.3.6.1.5.5.7.25.3=#0D0582DF130502
         Validity
@@ -111,7 +111,7 @@ Certificate:
             1.3.6.1.5.5.7.1.38: critical
                 0.0...`.H.e......................
             1.3.6.1.4.1.64829.2.2: 
-                0/.-https://log.mtc.stg.letsencrypt.org/44947.5.2
+                0+.)https://log.mtc.letsencrypt.org/44947.5.2
     Signature Algorithm: 1.3.6.1.5.5.7.6.36
     Signature Value:
 

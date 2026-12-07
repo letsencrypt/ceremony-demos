@@ -9,7 +9,7 @@ certificate-profile:
   mtcaid: 44947.5.3
   not-before: "2026-12-05 00:00:00"
   not-after: "2036-12-04 23:59:59"
-  tlog-prefix: "https://log.mtc.stg.letsencrypt.org/44947.5.3"
+  tlog-prefix: "https://log.mtc.letsencrypt.org/44947.5.3"
 skip-lints:
   # CQRP Policy, Section 2.4.3.1, exempts MTC CA certificates from the BRs'
   # algorithm restrictions when using ML-DSA.
